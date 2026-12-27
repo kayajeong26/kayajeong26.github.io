@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaya Jeong — Applied Data Science &amp; Engineering AI Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand" id="nav-brand">Kaya Jeong</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="demos/mro_dashboard.html">Live MRO Demo</a>
+        <a href="https://github.com/kayajeong26" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-info">
+          <h1 id="profile-name"></h1>
+          <div class="hero-role" id="profile-tagline"></div>
+          <div class="hero-affil" id="profile-affil"></div>
+          <p class="hero-bio" id="profile-bio"></p>
+          <div class="focus-chips" id="focus-chips"></div>
+          <div class="hero-links">
+            <a id="profile-github" href="#" target="_blank" rel="noopener">GitHub (@kayajeong26)</a>
+            <span>·</span>
+            <a href="#projects">4-Pillar Portfolio</a>
+            <span>·</span>
+            <a href="demos/mro_dashboard.html">MRO Agent Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Portfolio Projects (4 Pillars)</h2>
+        <span class="section-note" id="project-count"></span>
+      </div>
+
+      <div class="filter-bar" id="filter-bar"></div>
+      <div class="project-list" id="project-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Sample GitHub Pages Layout · Static HTML/CSS + <code>data.js</code> · Ready for <code>kayajeong26.github.io</code>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    let activePillar = "all";
+
+    function renderProfile() {
+      document.getElementById("nav-brand").textContent = PROFILE.name;
+      document.getElementById("profile-name").textContent = PROFILE.name;
+      document.getElementById("profile-tagline").textContent = PROFILE.tagline;
+      document.getElementById("profile-affil").textContent = PROFILE.affiliation;
+      document.getElementById("profile-bio").textContent = PROFILE.bio;
+      document.getElementById("profile-github").href = PROFILE.github;
+
+      const chipsEl = document.getElementById("focus-chips");
+      chipsEl.innerHTML = PROFILE.focusAreas
+        .map(area => `<span class="chip">${area}</span>`)
+        .join("");
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      bar.innerHTML = PILLARS.map(
+        p => `<button class="filter-btn ${p.id === activePillar ? "active" : ""}" data-pillar="${p.id}">${p.label}</button>`
+      ).join("");
+
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePillar = btn.dataset.pillar;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const list = document.getElementById("project-list");
+      const filtered = activePillar === "all"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.pillar === activePillar);
+
+      document.getElementById("project-count").textContent = `Showing ${filtered.length} of ${PROJECTS.length} projects`;
+
+      list.innerHTML = filtered.map(proj => {
+        const isReady = proj.status.toLowerCase().includes("ready");
+        const badgeClass = isReady ? "status-ready" : "status-plan";
+        const metricsHtml = (proj.metrics || [])
+          .map(m => `
+            <div class="metric-box">
+              <div class="metric-label">${m.label}</div>
+              <div class="metric-value">${m.value}</div>
+            </div>
+          `)
+          .join("");
+
+        const tagsHtml = (proj.tags || [])
+          .map(t => `<span class="tech-tag">${t}</span>`)
+          .join("");
+
+        const linksHtml = (proj.links || [])
+          .map(l => `<a class="btn-link ${l.primary ? "primary" : ""}" href="${l.url}" ${l.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${l.label}</a>`)
+          .join("");
+
+        return `
+          <article class="project-card">
+            <div class="card-meta-row">
+              <span class="pillar-tag">${proj.pillarLabel}</span>
+              <span class="status-badge ${badgeClass}">${proj.status} · ${proj.year}</span>
+            </div>
+            <h3 class="project-title">${proj.title}</h3>
+            <div class="project-subtitle">${proj.subtitle}</div>
+            <p class="project-summary">${proj.summary}</p>
+            <div class="metrics-grid">${metricsHtml}</div>
+            <div class="card-footer">
+              <div class="tag-row">${tagsHtml}</div>
+              <div class="action-links">${linksHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderProfile();
+    renderFilters();
+    renderProjects();
+  </script>
+</body>
+</html>
