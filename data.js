@@ -52,20 +52,20 @@ const PROJECTS = [
     pillarLabel: "Pillar 2 · Multi-Agent & Mind Ontology",
     short: "JobSim",
     title: "Mind Ontology & Multi-Agent Hiring Evaluation System",
-    subtitle: "Stakeholder-Cloned Agents + Automated ATS Radar & Structured Verification",
-    status: "Next Up (Cleanup & Push)",
+    subtitle: "4-Stage Pipeline: NLP Text Corpus (TF-IDF Dedup) → Mind Ontology KG → KG-RAG + CoT/Pydantic → Positive-Only SFT",
+    status: "Live on GitHub",
     selected: true,
     year: "2026",
-    tags: ["Agentic AI", "Multi-Agent Orchestration", "Mind Ontology", "Automated Reasoning"],
+    tags: ["KG-RAG", "Prompt Engineering", "NLP Corpus Pipeline", "Positive-Only SFT", "Pydantic"],
     summary:
-      "Multi-agent hiring evaluation and career decision pipeline that models domain-specific HR, Hiring Manager, and Technical Advisor personas using structured ontology schemas. Automates role matching, gap verification, and iterative resume/interview reasoning while isolating sensitive user data.",
+      "End-to-end Applied AI & NLP hiring evaluation system that cleans and deduplicates unstructured job/industry corpora (TF-IDF cosine similarity), extracts domain/company Mind Ontology knowledge graphs, and runs KG-RAG with modular CoT + Few-Shot + Pydantic schema-constrained JSON prompting. Calibrates exclusively on verified progression signals (Positive-Only PU Learning, excluding noisy-negative rejections at weight=0).",
     metrics: [
-      { label: "Architecture", value: "Multi-Agent Pipeline" },
-      { label: "Knowledge Layer", value: "Role/Domain Mind Ontology" },
-      { label: "Automation", value: "ATS Radar + Verification" }
+      { label: "Stage 1 Corpus", value: "TF-IDF Cosine Dedup" },
+      { label: "Stage 3 Prompting", value: "KG-RAG + CoT + Pydantic" },
+      { label: "Stage 4 Calibration", value: "Positive-Only SFT (PU)" }
     ],
     links: [
-      { label: "Planned Repo", url: "https://github.com/kayajeong26", primary: false }
+      { label: "GitHub Repo", url: "https://github.com/kayajeong26/job-simulator", primary: true }
     ]
   },
   {
