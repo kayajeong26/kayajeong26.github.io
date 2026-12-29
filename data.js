@@ -14,11 +14,10 @@ const PROFILE = {
 };
 
 const PILLARS = [
-  { id: "all", label: "All Pillars (4)" },
+  { id: "all", label: "All Pillars (3)" },
   { id: "mro-iiot", label: "1. MRO Ontology + IIoT / Edge AI" },
-  { id: "multi-agent", label: "2. Mind Ontology + Multi-Agent" },
-  { id: "physics-ml", label: "3. Core ML (Pricing & Airfoil)" },
-  { id: "uchicago", label: "4. UChicago Coursework" }
+  { id: "physics-ml", label: "2. Core ML (Pricing & Airfoil)" },
+  { id: "uchicago", label: "3. UChicago Coursework" }
 ];
 
 const PROJECTS = [
@@ -47,31 +46,9 @@ const PROJECTS = [
     ]
   },
   {
-    id: "job-simulator",
-    pillar: "multi-agent",
-    pillarLabel: "Pillar 2 · Multi-Agent & Mind Ontology",
-    short: "JobSim",
-    title: "Mind Ontology & Multi-Agent Hiring Evaluation System",
-    subtitle: "4-Stage Pipeline: NLP Text Corpus (TF-IDF Dedup) → Mind Ontology KG → KG-RAG + CoT/Pydantic → Positive-Only SFT",
-    status: "Live on GitHub",
-    selected: true,
-    year: "2026",
-    tags: ["KG-RAG", "Prompt Engineering", "NLP Corpus Pipeline", "Positive-Only SFT", "Pydantic"],
-    summary:
-      "End-to-end Applied AI & NLP hiring evaluation system that cleans and deduplicates unstructured job/industry corpora (TF-IDF cosine similarity), extracts domain/company Mind Ontology knowledge graphs, and runs KG-RAG with modular CoT + Few-Shot + Pydantic schema-constrained JSON prompting. Calibrates exclusively on verified progression signals (Positive-Only PU Learning, excluding noisy-negative rejections at weight=0).",
-    metrics: [
-      { label: "Stage 1 Corpus", value: "TF-IDF Cosine Dedup" },
-      { label: "Stage 3 Prompting", value: "KG-RAG + CoT + Pydantic" },
-      { label: "Stage 4 Calibration", value: "Positive-Only SFT (PU)" }
-    ],
-    links: [
-      { label: "GitHub Repo", url: "https://github.com/kayajeong26/job-simulator", primary: true }
-    ]
-  },
-  {
     id: "airline-dynamic-pricing",
     pillar: "physics-ml",
-    pillarLabel: "Pillar 3 · Core ML & Domain Modeling",
+    pillarLabel: "Pillar 2 · Core ML & Domain Modeling",
     short: "Pricing-ML",
     title: "Airline Fare Dynamic Pricing (~131K Records) with CFD-Inspired Gradient Features",
     subtitle: "Domain-Grounded Pricing Dynamics, SHAP Explainability & Leakage-Safe Constraint Tests",
@@ -93,7 +70,7 @@ const PROJECTS = [
   {
     id: "airfoil-surrogate",
     pillar: "physics-ml",
-    pillarLabel: "Pillar 3 · Physics-Informed ML",
+    pillarLabel: "Pillar 2 · Physics-Informed ML",
     short: "Airfoil-UQ",
     title: "Aerodynamic Airfoil Surrogate Model & Uncertainty Quantification",
     subtitle: "RF, GPR, XGBoost & MLP Comparison with Sensor Noise & Broken-Assumption Analysis",
@@ -114,7 +91,7 @@ const PROJECTS = [
   {
     id: "uchicago-msads-projects",
     pillar: "uchicago",
-    pillarLabel: "Pillar 4 · UChicago MS-ADS",
+    pillarLabel: "Pillar 3 · UChicago MS-ADS",
     short: "MS-ADS",
     title: "University of Chicago Applied Data Science Portfolio",
     subtitle: "Curated Coursework Projects: Problem Formulation, Methodology & Quantitative Evaluation",
