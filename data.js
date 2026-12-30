@@ -70,6 +70,29 @@ const PROJECTS = [
     ]
   },
   {
+    id: "airport-servqual-nlp",
+    pillar: "nlp-llm",
+    pillarLabel: "Pillar 2 · Applied NLP & BI Dashboard",
+    short: "Airport-SERVQUAL",
+    title: "Global Airport Review SERVQUAL BI Dashboard (221 Hubs)",
+    subtitle: "Hybrid Local NLP + DuckDB Advanced SQL + CoT/Pydantic LLM Extraction across 17,721 Reviews",
+    status: "Live on GitHub",
+    selected: true,
+    year: "2026",
+    tags: ["SERVQUAL", "DuckDB SQL", "Hybrid NLP + LLM", "BI Dashboard", "Logistic Regression"],
+    summary:
+      "Recovers 99.8%-missing staff/assurance/signage ratings from 17,721 Skytrax airport reviews across 741 global airports (221 hubs with 20+ reviews). Combines negation-aware local NLP (validated at r=0.4645 vs queuing ratings) with DuckDB CTE/Window SQL, Logistic Regression driver analysis (Tangibles +0.36, Assurance +0.27), and Gemini CoT + Pydantic pain-point extraction.",
+    metrics: [
+      { label: "Corpus Coverage", value: "17,721 Reviews (221 Hubs)" },
+      { label: "NLP Validation", value: "r = 0.4645 (vs Queue)" },
+      { label: "Top Rec Drivers", value: "Tangibles (+0.36) · Assurance (+0.27)" }
+    ],
+    links: [
+      { label: "Live BI Dashboard", url: "demos/airport_servqual.html", primary: true },
+      { label: "GitHub Repo", url: "https://github.com/kayajeong26/airport-servqual-nlp", primary: false }
+    ]
+  },
+  {
     id: "airline-dynamic-pricing",
     pillar: "physics-ml",
     pillarLabel: "Pillar 3 · Core ML & Domain Modeling",
