@@ -14,10 +14,11 @@ const PROFILE = {
 };
 
 const PILLARS = [
-  { id: "all", label: "All Pillars (3)" },
+  { id: "all", label: "All Pillars (4)" },
   { id: "mro-iiot", label: "1. MRO Ontology + IIoT / Edge AI" },
-  { id: "physics-ml", label: "2. Core ML (Pricing & Airfoil)" },
-  { id: "uchicago", label: "3. UChicago Coursework" }
+  { id: "nlp-llm", label: "2. Applied NLP & Behavioral LLM" },
+  { id: "physics-ml", label: "3. Core ML (Pricing & Airfoil)" },
+  { id: "uchicago", label: "4. UChicago Coursework" }
 ];
 
 const PROJECTS = [
@@ -46,9 +47,32 @@ const PROJECTS = [
     ]
   },
   {
+    id: "when-losers-talk-nlp",
+    pillar: "nlp-llm",
+    pillarLabel: "Pillar 2 · Applied NLP & Behavioral LLM",
+    short: "LosersTalk-NLP",
+    title: "When Losers Talk: Turn-Aware NLP & Schema-Constrained LLM Coding",
+    subtitle: "Automated Behavioral Finance Coding (Ontology Rubric → CoT + Pydantic JSON → Temporal Guardrails)",
+    status: "Live on GitHub",
+    selected: true,
+    year: "2026",
+    tags: ["Applied NLP", "Prompt Engineering", "Pydantic JSON", "Behavioral Finance", "SSRN 4266088"],
+    summary:
+      "Automated coding pipeline replicating the experimental transcript protocol from 'When Losers Talk' (SSRN 4266088, acknowledged research support). Replaces manual Excel coding across 160 dyadic investor conversations with a rubric ontology, Turn-Aware Chain-of-Thought + Pydantic Schema-Constrained JSON prompting, and deterministic temporal consistency guardrails—reproducing 'Winners Ask First' (50.0% vs 30.0%) and 'Release After Hearing' (66.7% vs 50.0%) patterns.",
+    metrics: [
+      { label: "Corpus Parsed", value: "160 Dyadic Conversations" },
+      { label: "Winners Ask First", value: "50.0% vs 30.0% (Losers)" },
+      { label: "Release After Hearing", value: "66.7% vs 50.0% (Losers)" }
+    ],
+    links: [
+      { label: "GitHub Repo", url: "https://github.com/kayajeong26/when-losers-talk-nlp", primary: true },
+      { label: "SSRN Paper", url: "https://ssrn.com/abstract=4266088", primary: false }
+    ]
+  },
+  {
     id: "airline-dynamic-pricing",
     pillar: "physics-ml",
-    pillarLabel: "Pillar 2 · Core ML & Domain Modeling",
+    pillarLabel: "Pillar 3 · Core ML & Domain Modeling",
     short: "Pricing-ML",
     title: "Airline Fare Dynamic Pricing (~131K Records) with CFD-Inspired Gradient Features",
     subtitle: "Domain-Grounded Pricing Dynamics, SHAP Explainability & Leakage-Safe Constraint Tests",
@@ -70,7 +94,7 @@ const PROJECTS = [
   {
     id: "airfoil-surrogate",
     pillar: "physics-ml",
-    pillarLabel: "Pillar 2 · Physics-Informed ML",
+    pillarLabel: "Pillar 3 · Physics-Informed ML",
     short: "Airfoil-UQ",
     title: "Aerodynamic Airfoil Surrogate Model & Uncertainty Quantification",
     subtitle: "RF, GPR, XGBoost & MLP Comparison with Sensor Noise & Broken-Assumption Analysis",
@@ -91,7 +115,7 @@ const PROJECTS = [
   {
     id: "uchicago-msads-projects",
     pillar: "uchicago",
-    pillarLabel: "Pillar 3 · UChicago MS-ADS",
+    pillarLabel: "Pillar 4 · UChicago MS-ADS",
     short: "MS-ADS",
     title: "University of Chicago Applied Data Science Portfolio",
     subtitle: "Curated Coursework Projects: Problem Formulation, Methodology & Quantitative Evaluation",
